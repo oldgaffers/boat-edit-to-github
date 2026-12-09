@@ -17,4 +17,3 @@ def test_owner_record():
     assert owner_record({ 'name': 'a cat' }, members) == { 'id': 3, 'member': 3 }
     assert owner_record({ 'name': ' a cat' }, members) == { 'id': 3, 'member': 3 }
     assert owner_record({ 'share': 64, 'name': 'a cat' }, members) == { 'share': 64, 'id': 3, 'member': 3 }
-

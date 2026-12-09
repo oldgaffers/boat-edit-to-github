@@ -14,20 +14,21 @@ jobs:
     runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v6
-      - name: Install poetry
-        run: pipx install poetry
-      - uses: actions/setup-python@v6
+      - name: Install uv
+        uses: astral-sh/setup-uv@v7
         with:
-          python-version: '3.13'
-          check-latest: true
-          cache: 'poetry'
-      - run: poetry install
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+      - name: Set up Python
+        run: uv python install 3.13
+      - name: Install dependencies
+        run: uv sync --locked --no-dev
       - name: package
         run: |
-          poetry run pip install -t dist .
+          rm -rf dist
+          uv pip install --python .venv/bin/python --target dist .
           cd dist
-          mv boat_edit_to_github/lambda_function.py .
-          zip -x 'boat_edit_to_github*' '*.pyc' -r ../lambda.zip . 
+          zip -x '*.pyc' -r ../lambda.zip .
       - name: cred
         uses: aws-actions/configure-aws-credentials@v6.1.0
         with:

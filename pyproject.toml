@@ -1,20 +1,24 @@
-[tool.poetry]
+[project]
 name = "boat-edit-to-github"
 version = "0.1.0"
 description = ""
-authors = ["jcable <julian.cable@yahoo.com>"]
+authors = [{ name = "jcable", email = "julian.cable@yahoo.com" }]
 readme = "README.md"
-packages = [{include = "boat_edit_to_github"}]
+requires-python = ">=3.13,<3.14"
+dependencies = [
+    "boto3>=1.26.118",
+    "requests>=2.32.5",
+]
 
-[tool.poetry.dependencies]
-python = "^3.13"
-requests = "^2.32.5"
-
-[tool.poetry.group.dev.dependencies]
-boto3 = "^1.26.118"
-pytest = "^8.4.2"
-coverage = "^7.10.7"
+[dependency-groups]
+dev = [
+    "coverage>=7.10.7",
+    "pytest>=8.4.2",
+]
 
 [build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["boat_edit_to_github*"]

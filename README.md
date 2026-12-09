@@ -1,6 +1,15 @@
 # boat-edit-to-github
 respond to a web hook and create or update a PR for a boat in github
 
+## development
+
+Install dependencies and run tests with [uv](https://docs.astral.sh/uv/):
+
+```shell
+uv sync
+uv run pytest
+```
+
 ## input body
     {
         "new": { ... },
