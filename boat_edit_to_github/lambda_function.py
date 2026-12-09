@@ -3,16 +3,11 @@ import base64
 import json
 import boto3
 import requests
+from .gold import getMembers
 
 url = 'https://api.github.com/repos/oldgaffers/boatregister/actions/workflows/crud.yml/dispatches'
 
-ssm = boto3.client('ssm')
-s3 = boto3.client('s3')
-
-def json_from_object(bucket, key):
-    r = s3.get_object(Bucket=bucket, Key=key)
-    text = r["Body"].read().decode('utf-8')
-    return json.loads(text)
+ssm = boto3.client('ssm', region_name='eu-west-1')
 
 def get_members_by_name(name, members):
     return [row for row in members if f"{row['Firstname']} {row['Lastname']}".upper()==name]
@@ -55,7 +50,7 @@ def owner_record(o, members):
     return owner
 
 def make_boat_change_record(body):
-    members = json_from_object('boatregister', 'gold/latest.json')
+    members = getMembers()
     boat = body['new']
     if 'ownerships' in boat:
         boat['ownerships'] = [owner_record(o, members) for o in boat['ownerships']]
