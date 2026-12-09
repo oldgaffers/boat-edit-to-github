@@ -28,6 +28,7 @@ jobs:
           rm -rf dist
           uv pip install --python .venv/bin/python --target dist .
           cd dist
+          mv boat_edit_to_github/*.py .
           zip -x '*.pyc' -r ../lambda.zip .
       - name: cred
         uses: aws-actions/configure-aws-credentials@v6.1.0
