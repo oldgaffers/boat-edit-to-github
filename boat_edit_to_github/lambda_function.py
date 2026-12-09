@@ -3,14 +3,14 @@ import base64
 import json
 import boto3
 import requests
-from .gold import getMembers
+from gold import getMembers
 
 url = 'https://api.github.com/repos/oldgaffers/boatregister/actions/workflows/crud.yml/dispatches'
 
 ssm = boto3.client('ssm', region_name='eu-west-1')
 
 def get_members_by_name(name, members):
-    return [row for row in members if f"{row['Firstname']} {row['Lastname']}".upper()==name]
+    return [row for row in members if f"{row['firstname']} {row['lastname']}".upper()==name]
 
 def get_member_by_id(gold_id, members):
     m = [m for m in members if m['ID'] == gold_id]
@@ -23,10 +23,10 @@ def owner_record(o, members):
     if 'id' in owner:
         member = get_member_by_id(owner['id'], members)
         if member is not None:
-            if member['Status'] in ['Deceased', 'Left OGA']:
+            if member['status'] in ['Deceased', 'Left OGA']:
                 del owner['id']
                 del owner['member']
-                owner['name'] = f"{member['Firstname']} {member['Lastname']}".title()
+                owner['name'] = f"{member['firstname']} {member['lastname']}".title()
             elif 'name' in owner:
                 del owner ['name']
             return owner
@@ -41,11 +41,11 @@ def owner_record(o, members):
     if len(l) != 1:
         return owner # current owner is not a member or the name didn't match
     member = l[0]
-    if member['Status'] in ['Deceased', 'Left OGA']:
+    if member['status'] in ['Deceased', 'Left OGA']:
         return owner
     del owner['name']
     owner['id'] = member['ID']
-    owner['member'] = member['Member Number']
+    owner['member'] = member['membership']
     owner['note'] = 'please check this is not a namesake'
     return owner
 
